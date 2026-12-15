@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use \Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -244,7 +245,7 @@ class MercadoPagoController extends Controller
             return null;
         }
 
-        $response = \Illuminate\Support\Facades\Http::baseUrl('https://api.mercadopago.com')
+        $response = Http::baseUrl('https://api.mercadopago.com')
             ->withToken((string) $accessToken)
             ->acceptJson()
             ->timeout(15)
